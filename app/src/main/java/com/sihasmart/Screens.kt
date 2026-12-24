@@ -215,6 +215,6 @@ private fun today() = LocalDate.now().toEpochDay()
             Text("$l reminders")
             Switch(form["${k}On"] == "true", { form = form + ("${k}On" to "$it") })
         }
-    }
+    }Text("Privacy: your health information is saved only on this phone and is never uploaded.")
     Button({ vm.update(form.filterKeys { it in defaults }) }, Modifier.fillMaxWidth()) { Text("Save") }
 }
