@@ -126,7 +126,12 @@ private fun today() = LocalDate.now().toEpochDay()
         Progress(total, goal)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(250L, 500L, 750L).forEach { ml -> Button({ vm.save(Record(type = "WATER", amount = ml)) }) { Text("+$ml") } }
-        }
+        }var custom by remember { mutableStateOf("") }
+        Field("Custom amount (ml)", custom) { custom = it }
+        Button({
+            val ml = custom.toLongOrNull() ?: 0
+            if (ml > 0) { vm.save(Record(type = "WATER", amount = ml)); custom = "" }
+        }) { Text("Add custom amount") }
         Text("Set your goal and reminder times in Profile.")
     }
     Chart("Last 7 days (ml)", water, 7)
