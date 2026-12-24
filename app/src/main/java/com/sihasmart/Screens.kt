@@ -173,6 +173,7 @@ private fun today() = LocalDate.now().toEpochDay()
     val parsed = runCatching { LocalDate.parse(date).toEpochDay() }.getOrNull()
     Box1("Next period: ${next ?: "no data yet"}") {
         Text("Cycle length used: ${cycleLength(periods)} days. This is only an estimate, not medical advice or contraception.")
+        next?.let { Text(if (it.toEpochDay() >= today()) "About ${it.toEpochDay() - today()} days to go (estimate)" else "Estimated date has passed. Update your records.") }
         Field("Date (YYYY-MM-DD)", date) { date = it }
         Field("Flow and symptoms", note) { note = it }
         val open = periods.firstOrNull { it.amount == 0L }
