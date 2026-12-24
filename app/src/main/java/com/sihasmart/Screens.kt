@@ -78,6 +78,7 @@ private fun today() = LocalDate.now().toEpochDay()
         Text("🌸 Next period (estimate): ${nextPeriod(records.filter { it.type == "PERIOD" }) ?: "add a period"}")
     }
     Box1("Meals: ${meals.size} of 3") {
+        if (meals.size == 3) Text("All meals recorded today. Well done! 🍽️")
         var food by remember { mutableStateOf("") }
         Field("What did you eat?", food) { food = it }
         listOf("breakfast", "lunch", "dinner").forEach { m ->
