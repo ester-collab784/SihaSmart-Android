@@ -100,7 +100,8 @@ private fun today() = LocalDate.now().toEpochDay()
         Field("Name", name) { name = it }; Field("Dosage", dose) { dose = it }; Field("Time (HH:MM)", time) { time = it }
         Button({ vm.addMed(Med(name = name.trim(), dose = dose, time = time)); name = ""; dose = "" },
             enabled = name.isNotBlank() && runCatching { LocalTime.parse(time) }.isSuccess) { Text("Save") }
-    }if (meds.isEmpty()) Text("No medicines added yet. Add one above to get reminders.")
+    }
+    if (meds.isEmpty()) Text("No medicines added yet. Add one above to get reminders.")
     meds.forEach { m ->
         Box1("${m.name} · ${m.dose} · ${m.time}") {
             val r = records.find { it.type == "MED" && it.date == today() && it.note == m.name }
