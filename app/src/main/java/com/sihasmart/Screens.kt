@@ -69,7 +69,7 @@ private fun today() = LocalDate.now().toEpochDay()
     val meals = day.filter { it.type == "MEAL" }
     val parts = listOfNotNull(water.toFloat() / waterGoal.coerceAtLeast(1), steps.toFloat() / stepGoal.coerceAtLeast(1),
         meals.size / 3f, if (meds.isEmpty()) null else taken.toFloat() / meds.size)
-    Text("Hello ${s["name"]} 🌷")
+    Text(if (s["name"].isNullOrBlank()) "Welcome to SihaSmart 🌷" else "Hello ${s["name"]} 🌷")
     Box1("Daily health progress: ${(parts.map { it.coerceAtMost(1f) }.average() * 100).toInt()}%") {
         Text("💊 Medicines taken: $taken of ${meds.size}")
         meds.forEach { Text("   ${it.time}  ${it.name}") }
