@@ -124,6 +124,7 @@ private fun today() = LocalDate.now().toEpochDay()
     val goal = s["waterGoal"]!!.toLongOrNull() ?: 2000
     Box1("$total / $goal ml") {
         Progress(total, goal)
+        if (total >= goal) Text("Great job! You reached your water goal today 🎉")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(250L, 500L, 750L).forEach { ml -> Button({ vm.save(Record(type = "WATER", amount = ml)) }) { Text("+$ml") } }
         }var custom by remember { mutableStateOf("") }
