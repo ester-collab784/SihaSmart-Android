@@ -156,6 +156,7 @@ private fun today() = LocalDate.now().toEpochDay()
     if (!hasSensor) Box1("Sensor unavailable") { Text("This phone has no step counter, so steps cannot be counted.") }
     Box1("$now steps today") {
         Progress(now, goal); Text("${(goal - now).coerceAtLeast(0)} remaining. Allow Physical activity permission to count.")
+        if (now >= goal) Text("Well done! You reached your step goal today 👟")
     }
     Chart("Weekly steps", steps, 7); Chart("Monthly steps (30 days)", steps, 30)
 }
