@@ -195,6 +195,7 @@ private fun today() = LocalDate.now().toEpochDay()
         }
     }
     Box1("History") {
+        if (periods.isEmpty()) Text("No periods recorded yet. Use Start period above to begin.")
         periods.forEach {
             val end = if (it.amount == 0L) "ongoing" else LocalDate.ofEpochDay(it.amount).toString()
             Text("${LocalDate.ofEpochDay(it.date)} to $end. ${it.note}")
