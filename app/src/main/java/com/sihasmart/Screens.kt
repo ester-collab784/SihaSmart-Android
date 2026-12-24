@@ -72,6 +72,7 @@ private fun today() = LocalDate.now().toEpochDay()
     Text(if (s["name"].isNullOrBlank()) "Welcome to SihaSmart 🌷" else "Hello ${s["name"]} 🌷")
     Box1("Daily health progress: ${(parts.map { it.coerceAtMost(1f) }.average() * 100).toInt()}%") {
         Text("💊 Medicines taken: $taken of ${meds.size}")
+        if (meds.isNotEmpty() && taken == meds.size) Text("All medicines taken today ✅")
         meds.forEach { Text("   ${it.time}  ${it.name}") }
         Text("💧 Water: $water / $waterGoal ml"); Progress(water, waterGoal)
         Text("👟 Steps: $steps / $stepGoal"); Progress(steps, stepGoal)
