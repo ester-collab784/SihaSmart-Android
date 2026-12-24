@@ -131,7 +131,8 @@ private fun today() = LocalDate.now().toEpochDay()
         if (total >= goal) Text("Great job! You reached your water goal today 🎉")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(250L, 500L, 750L).forEach { ml -> Button({ vm.save(Record(type = "WATER", amount = ml)) }) { Text("+$ml") } }
-        }var custom by remember { mutableStateOf("") }
+        }
+        var custom by remember { mutableStateOf("") }
         Field("Custom amount (ml)", custom) { custom = it }
         Button({
             val ml = custom.toLongOrNull() ?: 0
@@ -223,6 +224,7 @@ private fun today() = LocalDate.now().toEpochDay()
             Text("$l reminders")
             Switch(form["${k}On"] == "true", { form = form + ("${k}On" to "$it") })
         }
-    }Text("Privacy: your health information is saved only on this phone and is never uploaded.")
+    }
+    Text("Privacy: your health information is saved only on this phone and is never uploaded.")
     Button({ vm.update(form.filterKeys { it in defaults }) }, Modifier.fillMaxWidth()) { Text("Save") }
 }
